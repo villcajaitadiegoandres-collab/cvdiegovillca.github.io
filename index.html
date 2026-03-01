@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+    Curriculum Vitae Diego Villca 2026 Practica 1</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #f5f0e8;
+        --dark: #1a1a2e;
+        --accent: #c8a96e;
+        --text: #2d2d2d;
+        --muted: #7a7a8a;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--cream);
+        font-family: 'DM Sans', sans-serif;
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      /* ── HERO ── */
+      /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 0;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,169,110,0.15) 0%, transparent 70%);
+    top: -150px; right: -100px;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 350px; height: 350px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%);
+    bottom: -80px; left: -80px;
+  }
+
+  /* Label */
+  .hero-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.1s forwards;
+  }
+
+  /* Name */
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.08;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+  .hero-name span { color: var(--accent); }
+
+  /* Title */
+  .hero-title {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted-text);
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+
+  .hero-divider {
+    width: 48px; height: 2px;
+    background: var(--accent);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  /* ── INFO GRID ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.75s forwards;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(200,169,110,0.2);
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.8);
+    transition: background 0.25s, border-color 0.25s;
+    text-decoration: none;
+  }
+  .info-row:hover {
+    background: rgba(200,169,110,0.12);
+    border-color: rgba(200,169,110,0.5);
+    color: white;
+  }
+
+  /* Icon bubble */
+  .info-icon {
+    width: 28px; height: 28px; flex-shrink: 0;
+    border-radius: 7px;
+    background: rgba(200,169,110,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+
+  .info-content { display: flex; flex-direction: column; min-width: 0; }
+  .info-key {
+    font-size: 0.63rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.15rem;
+  }
+  .info-val {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.85);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Full-width row */
+  .info-row.full { grid-column: span 2; }
+
+  /* ── PHOTO ── */
+  .photo-wrap {
+    position: relative;
+    display: inline-block;
+    opacity: 0;
+    animation: scaleIn 1s cubic-bezier(.34,1.56,.64,1) 0.4s forwards;
+  }
+  .photo-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 2px solid rgba(200,169,110,0.3);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  .photo-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -22px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.12);
+  }
+  .photo-img {
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--accent);
+    display: block;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(200,169,110,0.15);
+  }
+  /* Placeholder if no image */
+  .photo-placeholder {
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #8a6a30);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; font-weight: 900; color: white;
+    border: 3px solid var(--accent);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(200,169,110,0.15);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  @keyframes scaleIn {
+    from { opacity:0; transform:scale(0.75); }
+    to   { opacity:1; transform:scale(1); }
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity:1; }
+    50%      { transform: scale(1.04); opacity:0.5; }
+  }
+
+      /* ── SECTIONS ── */
+      section {
+        padding: 1rem 0;
+      }
+
+      .section-label {
+        font-size: 0.7rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.5rem;
+      }
+
+      .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 3rem;
+      }
+
+      /* ── EXPERIENCE / EDUCATION CARDS ── */
+      .timeline-card {
+        border-left: 2px solid var(--accent);
+        padding: 1.5rem 2rem;
+        margin-bottom: 2rem;
+        position: relative;
+        background: white;
+        border-radius: 0 12px 12px 0;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+        transition: transform 0.3s, box-shadow 0.3s;
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      .timeline-card.visible {
+        animation: slideIn 0.6s ease forwards;
+      }
+      .timeline-card:hover {
+        transform: translateX(4px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      }
+      .timeline-card::before {
+        content: '';
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--accent);
+        position: absolute;
+        left: -7px;
+        top: 1.8rem;
+      }
+
+      .card-year {
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.3rem;
+      }
+      .card-role {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--dark);
+      }
+      .card-org {
+        font-size: 0.9rem;
+        color: var(--accent);
+        font-weight: 500;
+        margin-bottom: 0.75rem;
+      }
+      .card-desc {
+        font-size: 0.9rem;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+
+      /* ── SKILLS ── */
+      .skill-item {
+        margin-bottom: 1.2rem;
+      }
+      .skill-name {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 0.4rem;
+      }
+      .skill-bar {
+        height: 6px;
+        background: #e0d8cc;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .skill-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), #e8c888);
+        border-radius: 10px;
+        width: 0;
+        transition: width 1.2s ease;
+      }
+
+      /* ── INTERESTS ── */
+      .interest-card {
+        background: white;
+        border-radius: 16px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+        transition: transform 0.3s, box-shadow 0.3s;
+        border-top: 3px solid var(--accent);
+        height: 100%;
+      }
+      .interest-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+      }
+      .interest-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+      .interest-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 0.5rem;
+      }
+      .interest-desc {
+        font-size: 0.85rem;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--dark);
+        color: rgba(255, 255, 255, 0.5);
+        text-align: center;
+        padding: 2.5rem;
+        font-size: 0.85rem;
+      }
+      footer span {
+        color: var(--accent);
+      }
+
+      /* ── ANIMATIONS ── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.7);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* ══ MOTIVACION SECTION ══ */
+      .motivacion-section {
+        background: var(--dark);
+        padding: 5rem 0 3rem;
+        color: white;
+        overflow: hidden;
+        position: relative;
+      }
+      .motivacion-section::before {
+        content: '"';
+        position: absolute;
+        font-family: 'Playfair Display', serif;
+        font-size: 30rem;
+        color: rgba(200,169,110,0.04);
+        top: -6rem; left: -2rem;
+        line-height: 1;
+        pointer-events: none;
+        user-select: none;
+      }
+      .motivacion-section .section-title { color: white; margin-bottom: 1rem; }
+
+      .motiv-header { margin-bottom: 3rem; }
+      .motiv-meta { display: flex; gap: 1rem; margin-top: 1.2rem; flex-wrap: wrap; }
+      .motiv-badge {
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        background: rgba(200,169,110,0.12);
+        border: 1px solid rgba(200,169,110,0.3);
+        color: var(--accent);
+        font-size: 0.78rem;
+        padding: 0.35rem 0.9rem;
+        border-radius: 2rem;
+        font-weight: 500;
+      }
+
+      /* Big quote */
+      .motiv-quote-wrap {
+        border-left: 4px solid var(--accent);
+        margin: 0 0 3.5rem 0;
+        padding: 0.5rem 0 0.5rem 2rem;
+      }
+      .motiv-blockquote {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+        font-style: italic;
+        font-weight: 700;
+        color: white;
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      /* 3-column cards */
+      .motiv-body {
+        display: block;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+      }
+      @media (max-width: 768px) {
+        .motiv-body { grid-template-columns: 1fr; }
+      }
+
+      .motiv-card {
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 16px;
+        padding: 2rem 1.8rem;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s, border-color 0.3s;
+      }
+      .motiv-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(200,169,110,0.4);
+      }
+      .motiv-card--accent {
+        background: rgba(200,169,110,0.08);
+        border-color: rgba(200,169,110,0.25);
+      }
+      .motiv-card-icon { font-size: 2rem; margin-bottom: 1rem; }
+      .motiv-card-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem; font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 0.9rem;
+      }
+      .motiv-card-text {
+        font-size: 0.9rem;
+        line-height: 1.8;
+        color: rgba(255,255,255,0.7);
+        text-align: justify;
+      }
+      .motiv-card-text strong { color: var(--accent); font-weight: 600; }
+
+      /* Footer tag strip */
+      .motiv-footer-strip {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem;
+        border-top: 1px solid rgba(255,255,255,0.08);
+        padding-top: 2rem;
+        font-size: 0.8rem;
+        color: rgba(255,255,255,0.35);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .motiv-footer-strip span:not(:nth-child(even)) {
+        color: rgba(200,169,110,0.6);
+        font-weight: 500;
+      }
+
+      /* ── DARK SECTION ── */
+      .section-dark {
+        background: var(--dark);
+        color: white;
+      }
+      .section-dark .section-title {
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ══════ HERO ══════ -->
+
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+
+      <!-- LEFT -->
+      <div class="col-lg-7">
+        <p class="hero-title">Curriculum Vitae Diego Villca 2026 Practica 1</p>
+        <p class="hero-label">Mi Información Personal · 2026</p>
+
+        <h1 class="hero-name">Diego Andres <span>Villca</span> Jaita</h1>
+
+        <p class="hero-title">
+          <i class="bi bi-mortarboard me-1"></i>
+          Estudiante de Ingeniería en Ciencias de la Computación
+        </p>
+
+        <div class="hero-divider"></div>
+
+        <div class="info-grid">
+
+          <a href="mailto:villcajaitadiegoandres@gmail.com" class="info-row full">
+            <div class="info-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div class="info-content">
+              <span class="info-key">Correo electrónico</span>
+              <span class="info-val">villcajaitadiegoandres@gmail.com</span>
+            </div>
+          </a>
+
+          <div class="info-row">
+            <div class="info-icon"><i class="bi bi-gender-male"></i></div>
+            <div class="info-content">
+              <span class="info-key">Género</span>
+              <span class="info-val">Masculino</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div class="info-content">
+              <span class="info-key">Ciudad</span>
+              <span class="info-val">Sucre, Bolivia</span>
+            </div>
+          </div>
+
+          <div class="info-row full">
+            <div class="info-icon"><i class="bi bi-house-fill"></i></div>
+            <div class="info-content">
+              <span class="info-key">Lugar de Vivienda</span>
+              <span class="info-val">Calle Eduardo Berdecio S/N</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon"><i class="bi bi-people-fill"></i></div>
+            <div class="info-content">
+              <span class="info-key">Tutores</span>
+              <span class="info-val">Elizabeth Jaita / Lino Villca</span>
+            </div>
+          </div>
+
+          <a href="tel:+59167924175" class="info-row">
+            <div class="info-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div class="info-content">
+              <span class="info-key">Contacto</span>
+              <span class="info-val">+591 67924175 / 72421686</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="col-lg-5 text-center">
+        <div class="photo-wrap mx-auto" style="width:fit-content;">
+          <img src="diegoandres.png" class="photo-img" alt="Diego Andres Villca Jaita">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    <!-- ══════ SOBRE MÍ ══════ -->
+    <section>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5">
+            <p class="section-label">Perfil</p>
+            <h2 class="section-title">Sobre mí</h2>
+          </div>
+          <div class="col-lg-7 d-flex align-items-center">
+            <p
+              style="font-size: 1.05rem; line-height: 1.9; color: var(--muted)"
+            >
+              Soy estudiante de primer semestre de
+              <strong style="color: var(--dark)"
+                >Ingeniería en Ciencias de la Computacion</strong
+              >
+              con gran interés en el desarrollo de la Tecnologia futurista y el
+              avance tecnologico de la humaniadad. con gran curiosidad por
+              aprender de la tecnologia y la programacion, robotica y tecnologia
+              innovadora y que solucione los problemas de la humanidad y nos
+              lleve al avance de nuestra especie
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════ EDUCACIÓN ══════ -->
+    <section>
+      <div class="container">
+        <p class="section-label">Formación</p>
+        <h2 class="section-title">Academica</h2>
+        <div class="row">
+          <div class="col-lg-8">
+            <div class="timeline-card">
+              <p class="card-year">2026 – Presente</p>
+              <p class="card-role">Ingeniería en Ciencias de la Computacion</p>
+              <p class="card-org">
+                Universidad Mayor, Real y Pontifica de San Francisco Xavier de
+                Chuquisaca · Sucre, Bolivia
+              </p>
+              <p class="card-desc">Cursando el 1.º semestre.</p>
+
+            </div>
+            <div class="timeline-card">
+              <p class="card-year">2025</p>
+              <p class="card-role">Bachillerato Tecnico Humanistico</p>
+              <p class="card-org">
+                Colegio TECNICO HUMANISTICO CARLOS MEDINACELLI DE COTAGAITA ·
+                Potosí
+              </p>
+            </div>
+            <div class="timeline-card">
+              <p class="card-year">2014</p>
+              <p class="card-role">
+                Estudios Primarios
+              </p>
+              <p class="card-org">Escuela Primaria · Manuel Jose Cortez</p>
+              <p class="card-desc">
+                Cursado 6 gestiones desde la gestion 2014.
+              </p>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════ HABILIDADES ══════ -->
+    <section class="section-dark">
+      <div class="container">
+        <p class="section-label">Competencias</p>
+        <h2 class="section-title">Habilidades</h2>
+        <div class="row gy-4">
+          <div class="col-lg-6">
+            <h5
+              style="
+                color: var(--accent);
+                margin-bottom: 1.5rem;
+                font-size: 0.85rem;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+              "
+            >
+              Técnicas
+            </h5>
+            <div class="skill-item">
+              <div class="skill-name"><span>Word</span><span>85%</span></div>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="85"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name">
+                <span>Power Point</span><span>80%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="80"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name">
+                <span>Excel</span><span>70%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="70"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name">
+                <span>Canva</span><span>75%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="75"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name">
+                <span>Paginas Web</span><span>55%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="55"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <h5
+              style="
+                color: var(--accent);
+                margin-bottom: 1.5rem;
+                font-size: 0.85rem;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+              "
+            >
+              Blandas
+            </h5>
+            <div class="skill-item">
+              <div class="skill-name">
+                <span>Trabajo en equipo</span><span>95%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="95"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name">
+                <span>Comunicación</span><span>88%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="88"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name">
+                <span>Resolución de problemas</span><span>90%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="90"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name">
+                <span>Español (nativo)</span><span>100%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="100"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name">
+                <span>Inglés (A2)</span><span>70%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="70"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════ INTERESES / CARRERA ══════ -->
+    <section>
+      <div class="container">
+        <p class="section-label">Visión profesional</p>
+        <h2 class="section-title">Intereses en la carrera</h2>
+        <div class="row gy-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="interest-card">
+              <div class="interest-icon">🤖</div>
+              <p class="interest-title">Tecnologia futurista</p>
+              <p class="interest-desc">
+                Me apasiona el avance tecnologico y junto a ello la creacion y programacion de robots y IAs, que al final son una herramienta pilar para la humanidad.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="interest-card">
+              <div class="interest-icon">🌐</div>
+              <p class="interest-title">Desarrollo Web</p>
+              <p class="interest-desc">
+                El desarrollo web se ha convertido en una de las habilidades mas importantes en la actualiadad, ya que vivimos en una era digital donde casi toda informacion, negocios y la comunicacion funcionan a travez del internet
+
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="interest-card">
+              <div class="interest-icon">📊</div>
+              <p class="interest-title">Inteligencia artificial y automatizacion</p>
+              <p class="interest-desc">
+                Me motiva uno de los campos mas importante que es la creacion de sistemas inteligentes capaces de aprender y tomar desiciones, ya que las IAs ayudan en la medicina, seguridad, negocios, educacion y analisis de grandes cantidades de datos.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="interest-card">
+              <div class="interest-icon">🚀</div>
+              <p class="interest-title">Desarrollo de software y programacion de satelites</p>
+              <p class="interest-desc">
+                en primer lugar el desarrollo de software es esencial para rpogramar satelites, sondas y naves espaciales. los sistemas computacionales controlan trayectorias, calculan distancias, monitorean condiciones del entorno y garantizan su funcionamiento.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <!-- ══════ MOTIVACION ══════ -->
+    <section class="motivacion-section">
+      <div class="container">
+
+        <!-- Header -->
+        <div class="motiv-header">
+          <p class="section-label">Mi motivación para elegir</p>
+          <h2 class="section-title">Ingeniería en Ciencias<br>de la Computación</h2>
+          <div class="motiv-meta">
+            <span class="motiv-badge">📅 11 de Noviembre, 2007</span>
+            <span class="motiv-badge">✍ Opinión personal</span>
+          </div>
+        </div>
+
+        <!-- Big quote -->
+        <div class="motiv-quote-wrap">
+          <blockquote class="motiv-blockquote">
+            "Desde pequeño me surgió el sueño de tener una vida diferente — una vida dedicada al avance de nuestra especie."
+          </blockquote>
+        </div>
+
+        <!-- Body: 3 columns of paragraphs -->
+        <div class="motiv-body">
+
+          <div class="motiv-card">
+            <h4 class="motiv-card-title">🌱 El inicio de mi camino</h4>
+            <p class="motiv-card-text">
+La motivacion por la cual he decidido tomar esta carrera como el inicio de mi trayectoria en el ambito tecnologico viene desde que tengo uso de razon desde que aprendi aver el mundo con otros ojos, y el comienzo de las criticas y restos que vinieron junto a ella, desde pequeno me surgio el sueno de tener una vida diferente no una a la cual yo denomino comun como la mayoria de personas lo toman, nacer tener buenos estudios y tener un trabajo estable y una familia, no, yo nunca quise esa vida no porque no pueda conseguirla sino porque creo sinceramente que nostros los humanos como una especie debemos seguir avanzando y dejan a un lado problemas o intereses como la identidad de cada uno, ultimamente surgieron problematicas sobre la identidad de que muchos seres se sienten de otro genero o se sienten otros dentro de un cuerpo fisico humano, o sentimientos los cuales yo piensos que son absurdos en la humaniadad, los mismos son los que mantienen a nuestra sociedad muy ignorante y susceptible a no saber como actuar ante cualquier problematica que se le presenta, todo eso es lo que yo considero absurdo, por eso mismo quiero convertirme y insentivar la idea del pensamiento TRANSHUMANISMO, COSMISMO, y HUMANISMO CIENTIFICO. Gracias a esta diferencia en la sociedad he recibido muchas criticas como inmadures ignorancia y suenos ficticios, creo sinceramente que la ignorancia no es mia, quiero mediante la tecnologia futurista crear una comunidad y junto asi ayudar a entender a nuestra sociedad que debemos dejar de lado las problematicas absurdas como las que tenemos hoy en dia y insentivar a que muchos dejen de vivir en esa doctrina que por muchos anos nos han estado imponiendo, como humanos necesitamos entender que somos muy importantes en el universo y tenemos una capacidad extraordinaria de poder desenvolvernos y persistir, ese es mi sueno y mi motivacion por la cual he decidido empezar por aqui, comprendo que no lo entenderan al inicio pero si me hablan de equivocacion, creo netamente que los equivocados son otros.            </p>
+          </div>
+
+        </div>
+
+
+
+      </div>
+    </section>
+
+    <!-- ══════ FOOTER ══════ -->
+    <footer>
+      <p>© 2026 <span>Diego Andrés Villca Jaita</span> · Hecho con 💛 y Bootstrap</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Animación de barras de habilidades con IntersectionObserver
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              // Skill bars
+              entry.target.querySelectorAll?.('.skill-fill')?.forEach((bar) => {
+                bar.style.width = bar.dataset.width + '%';
+              });
+              // Timeline cards
+              entry.target
+                .querySelectorAll?.('.timeline-card')
+                ?.forEach((card, i) => {
+                  setTimeout(() => card.classList.add('visible'), i * 150);
+                });
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      document.querySelectorAll('section').forEach((s) => observer.observe(s));
+
+      // También activar al cargar si ya visible
+      document.querySelectorAll('.skill-fill').forEach((bar) => {
+        const rect = bar.getBoundingClientRect();
+        if (rect.top < window.innerHeight)
+          bar.style.width = bar.dataset.width + '%';
+      });
+    </script>
+  </body>
+</html>
